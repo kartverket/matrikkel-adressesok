@@ -17,7 +17,7 @@
     "@elastic/transport": "^9.6",
     "@hono/prometheus": "^1.0.3",
     "@hono/structured-logger": "^1.0.0",
-    "@hono/swagger-ui": "^0.6.2",
+    "@hono/swagger-ui": "^0.6.3",
     "@hono/zod-validator": "^0.9.1",
     "epsg-index": "^2.0.0",
     "hono": "^4.13.23",
