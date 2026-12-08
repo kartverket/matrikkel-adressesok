@@ -9,6 +9,7 @@ on:
       - "bun.lock"
       - "compose.yaml"
       - ".github/workflows/adressesok-build-push-deploy.yaml"
+  workflow_dispatch:
 
 env:
   CI: true
