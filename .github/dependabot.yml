@@ -21,17 +21,17 @@ updates:
         - "@matrikkel/*"
     ignore:
       - dependency-name: "*@elastic/elasticsearch"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
           - "minor"
           - "patch"
 
-  - package-ecosystem: 'github-actions'
-    directory: '.github/workflows'
+  - package-ecosystem: "github-actions"
+    directory: ".github/workflows"
     schedule:
-      interval: 'daily'
+      interval: "daily"
     cooldown:
       exclude: # ikke cooldown for interne pakker
         - "kartverket/*"

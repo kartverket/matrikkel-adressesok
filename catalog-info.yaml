@@ -4,21 +4,21 @@ kind: "Component"
 metadata:
   name: "matrikkel-adressesok"
   tags:
-  - "public"
+    - "public"
 spec:
   type: "service"
   lifecycle: "production"
   owner: "heimdall"
   system: "m22"
   providesApis:
-  - "matrikkel-adressesok"
+    - "matrikkel-adressesok"
 ---
 apiVersion: "backstage.io/v1alpha1"
 kind: "API"
 metadata:
   name: "matrikkel-adressesok"
   tags:
-  - "public"
+    - "public"
 spec:
   type: "openapi"
   lifecycle: "production"

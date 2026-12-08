@@ -1,7 +1,10 @@
 import type { MinimalDatabricksClient } from "./databricks";
 import type { DatabricksRow } from "./schema";
 
-const fixtureFilePath = new URL("../dev/fixtures/matrikkel_adresse.json", import.meta.url);
+const fixtureFilePath = new URL(
+	"../dev/fixtures/matrikkel_adresse.json",
+	import.meta.url,
+);
 
 /**
  * Falsk @databricks/sql-klient som leser fixture-rader fra disk i stedet for
@@ -13,57 +16,57 @@ const fixtureFilePath = new URL("../dev/fixtures/matrikkel_adresse.json", import
  * databricks.ts), men ignoreres her; svaret er alltid fixture-dataene.
  */
 export function createFakeDatabricksClient(): MinimalDatabricksClient {
-  return {
-    async connect() {
-      return {
-        async openSession() {
-          return {
-            async executeStatement(query: string) {
-              const rows = await mockRows();
-              if (query.startsWith("select count(*)")) {
-                return {
-                  iterateRows: async function* () {
-                    yield { total: rows.length };
-                  },
-                  async close() {},
-                };
-              }
+	return {
+		async connect() {
+			return {
+				async openSession() {
+					return {
+						async executeStatement(query: string) {
+							const rows = await mockRows();
+							if (query.startsWith("select count(*)")) {
+								return {
+									iterateRows: async function* () {
+										yield { total: rows.length };
+									},
+									async close() {},
+								};
+							}
 
-              return {
-                iterateRows: async function* () {
-                  for (const row of rows) yield row;
-                },
-                async close() {},
-              };
-            },
-            async close() {},
-          };
-        },
-      };
-    },
-    async close() {},
-  };
+							return {
+								iterateRows: async function* () {
+									for (const row of rows) yield row;
+								},
+								async close() {},
+							};
+						},
+						async close() {},
+					};
+				},
+			};
+		},
+		async close() {},
+	};
 }
 
 async function mockRows(): Promise<DatabricksRow[]> {
-  const examples = (await Bun.file(fixtureFilePath).json()) as DatabricksRow[];
-  if (examples.length === 0) throw new Error("Databricks-fixturen er tom");
-  return Array.from({ length: 100 }, (_, index) => {
-    const example = examples[index % examples.length];
-    if (!example) throw new Error("Databricks-fixturen er tom");
-    return mockRow(example, index);
-  });
+	const examples = (await Bun.file(fixtureFilePath).json()) as DatabricksRow[];
+	if (examples.length === 0) throw new Error("Databricks-fixturen er tom");
+	return Array.from({ length: 100 }, (_, index) => {
+		const example = examples[index % examples.length];
+		if (!example) throw new Error("Databricks-fixturen er tom");
+		return mockRow(example, index);
+	});
 }
 
 function mockRow(example: DatabricksRow, index: number): DatabricksRow {
-  const id = 2000001 + index;
-  return {
-    ...example,
-    uuid: String(id),
-    adresse_id: id,
-    adressetekst: `${example.adressetekst} (${index + 1})`,
-    adressetekstutenadressetilleggsnavn: `${example.adressetekstutenadressetilleggsnavn} (${index + 1})`,
-    nummer: example.nummer === null ? null : index + 1,
-    bruksnummer: index + 1,
-  };
+	const id = 2000001 + index;
+	return {
+		...example,
+		uuid: String(id),
+		adresse_id: id,
+		adressetekst: `${example.adressetekst} (${index + 1})`,
+		adressetekstutenadressetilleggsnavn: `${example.adressetekstutenadressetilleggsnavn} (${index + 1})`,
+		nummer: example.nummer === null ? null : index + 1,
+		bruksnummer: index + 1,
+	};
 }

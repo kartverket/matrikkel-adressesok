@@ -136,8 +136,8 @@ jobs:
       - name: Deploy to prodtest
         uses: kartverket/matrikkel-actions/heimdall-deploy@main
         with:
-          cluster: 'atkv3-prod'
-          resource: 'apps/databricks-til-elastic/.skip/prodtest.yaml'
+          cluster: "atkv3-prod"
+          resource: "apps/databricks-til-elastic/.skip/prodtest.yaml"
           wait: false
           var: |
             image=${{ needs.version.outputs.image }}
@@ -160,8 +160,8 @@ jobs:
       - name: Deploy to prod
         uses: kartverket/matrikkel-actions/heimdall-deploy@main
         with:
-          cluster: 'atkv3-prod'
-          resource: 'apps/databricks-til-elastic/.skip/prod.yaml'
+          cluster: "atkv3-prod"
+          resource: "apps/databricks-til-elastic/.skip/prod.yaml"
           wait: false
           var: |
             image=${{ needs.version.outputs.image }}

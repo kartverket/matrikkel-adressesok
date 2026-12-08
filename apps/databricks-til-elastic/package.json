@@ -1,31 +1,31 @@
 {
-  "name": "databricks-til-elastic",
-  "private": true,
-  "type": "module",
-  "engines": {
-    "bun": ">=1.2.0"
-  },
-  "scripts": {
-    "start": "bun run src/index.ts",
-    "start:mock": "ENVIRONMENT=DEVELOPMENT DATABRICKS_HOST=mock DATABRICKS_HTTP_PATH=mock DATABRICKS_CLIENT_SECRET='{\"client_id\":\"mock\",\"client_secret\":\"mock\"}' DATABRICKS_TABLE=mock bun run src/index.ts",
-    "es:reset": "curl -s 'http://localhost:9201/_cat/indices/ed_adressesok_v1-*?h=index' | xargs -n1 -I{} curl -fsS -X DELETE 'http://localhost:9201/{}' -o /dev/null",
-    "reset": "bun run es:reset && bun run start:mock",
-    "test": "bun test ./test/unit",
-    "test:integration": "bun test ./test/integration",
-    "compose:up": "docker compose -f ../../compose.yaml up -d --wait elasticsearch-databricks-til-elastic",
-    "compose:down": "docker compose -f ../../compose.yaml rm -fsv elasticsearch-databricks-til-elastic",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@matrikkel/shared-logging": "workspace:*",
-    "@matrikkel/shared-schema": "workspace:*",
-    "@databricks/sql": "^3.1.0",
-    "@elastic/elasticsearch": "^9.6",
-    "@elastic/transport": "^9.6",
-    "pino": "^10.3.1",
-    "zod": "^4.6.5"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.4.5"
-  }
+	"name": "databricks-til-elastic",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"bun": ">=1.2.0"
+	},
+	"scripts": {
+		"start": "bun run src/index.ts",
+		"start:mock": "ENVIRONMENT=DEVELOPMENT DATABRICKS_HOST=mock DATABRICKS_HTTP_PATH=mock DATABRICKS_CLIENT_SECRET='{\"client_id\":\"mock\",\"client_secret\":\"mock\"}' DATABRICKS_TABLE=mock bun run src/index.ts",
+		"es:reset": "curl -s 'http://localhost:9201/_cat/indices/ed_adressesok_v1-*?h=index' | xargs -n1 -I{} curl -fsS -X DELETE 'http://localhost:9201/{}' -o /dev/null",
+		"reset": "bun run es:reset && bun run start:mock",
+		"test": "bun test ./test/unit",
+		"test:integration": "bun test ./test/integration",
+		"compose:up": "docker compose -f ../../compose.yaml up -d --wait elasticsearch-databricks-til-elastic",
+		"compose:down": "docker compose -f ../../compose.yaml rm -fsv elasticsearch-databricks-til-elastic",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@matrikkel/shared-logging": "workspace:*",
+		"@matrikkel/shared-schema": "workspace:*",
+		"@databricks/sql": "^3.1.0",
+		"@elastic/elasticsearch": "^9.6",
+		"@elastic/transport": "^9.6",
+		"pino": "^10.3.1",
+		"zod": "^4.6.5"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.4.5"
+	}
 }

@@ -7,20 +7,27 @@ import { runLoad } from "./runner";
 import { CheckFailed } from "./verify-index";
 
 const source =
-  ENVIRONMENT === Environment.DEVELOPMENT
-    ? createDatabricksSource(createFakeDatabricksClient)
-    : createDatabricksSource();
+	ENVIRONMENT === Environment.DEVELOPMENT
+		? createDatabricksSource(createFakeDatabricksClient)
+		: createDatabricksSource();
 
 try {
-  await runLoad(source);
+	await runLoad(source);
 } catch (error) {
-  if (error instanceof CheckFailed) {
-    logger.error({ reason: error.message }, "avvist av fornuftssjekk, aliaset er ikke byttet");
-  } else {
-    logger.error({ err: error }, "kjøring feilet, aliaset er ikke byttet");
-  }
-  process.exitCode = 1;
+	if (error instanceof CheckFailed) {
+		logger.error(
+			{ reason: error.message },
+			"avvist av fornuftssjekk, aliaset er ikke byttet",
+		);
+	} else {
+		logger.error({ err: error }, "kjøring feilet, aliaset er ikke byttet");
+	}
+	process.exitCode = 1;
 } finally {
-  await source.close().catch((err) => logger.warn({ err }, "klarte ikke lukke kilden"));
-  await es.close().catch((err) => logger.warn({ err }, "klarte ikke lukke ES-klienten"));
+	await source
+		.close()
+		.catch((err) => logger.warn({ err }, "klarte ikke lukke kilden"));
+	await es
+		.close()
+		.catch((err) => logger.warn({ err }, "klarte ikke lukke ES-klienten"));
 }

@@ -13,6 +13,6 @@ const app = createApp({ elasticsearch, logger, registry });
 logger.info({ port: config.port }, `Starting address API at ${config.port}`);
 
 Bun.serve({
-  port: config.port,
-  fetch: app.fetch,
+	port: config.port,
+	fetch: app.fetch,
 });

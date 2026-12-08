@@ -142,8 +142,8 @@ jobs:
       - name: Deploy to prodtest
         uses: kartverket/matrikkel-actions/heimdall-deploy@main
         with:
-          cluster: 'atkv3-prod'
-          resource: 'apps/adressesok/.skip/prodtest.yaml'
+          cluster: "atkv3-prod"
+          resource: "apps/adressesok/.skip/prodtest.yaml"
           var: |
             image=${{ needs.version.outputs.image }}
 
@@ -167,8 +167,8 @@ jobs:
         id: slack_notify
         uses: kartverket/matrikkel-actions/heimdall-approval-notifier/setup@main
         with:
-          identity: 'matrikkel-adressesok'
-          environment: 'produksjon'
+          identity: "matrikkel-adressesok"
+          environment: "produksjon"
           appDescriptor: atkv3-prod:matrikkel-main:matrikkel-adressesok:${{ needs.version.outputs.version }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -191,8 +191,8 @@ jobs:
       - name: Notify slack (Update)
         uses: kartverket/matrikkel-actions/heimdall-approval-notifier/update@main
         with:
-          identity: 'matrikkel-adressesok'
-          environment: 'produksjon'
+          identity: "matrikkel-adressesok"
+          environment: "produksjon"
           appDescriptor: atkv3-prod:matrikkel-main:matrikkel-adressesok:${{ needs.version.outputs.version }}
           messageId: ${{ needs.deploy-prod-notifier.outputs.messageId }}
           status: ${{ job.status }}
@@ -202,8 +202,7 @@ jobs:
       - name: Deploy to prod
         uses: kartverket/matrikkel-actions/heimdall-deploy@main
         with:
-          cluster: 'atkv3-prod'
-          resource: 'apps/adressesok/.skip/prod.yaml'
+          cluster: "atkv3-prod"
+          resource: "apps/adressesok/.skip/prod.yaml"
           var: |
             image=${{ needs.version.outputs.image }}
-

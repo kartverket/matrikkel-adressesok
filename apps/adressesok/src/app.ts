@@ -13,64 +13,71 @@ import { registerSearchRoute } from "./routes/search";
 import { createSearchBackend } from "./search-backend";
 
 export interface AppDependencies {
-  elasticsearch: Pick<ElasticsearchClient, "isReady" | "search">;
-  logger: Logger;
-  registry: Registry;
+	elasticsearch: Pick<ElasticsearchClient, "isReady" | "search">;
+	logger: Logger;
+	registry: Registry;
 }
 
 const BASE_PATH = "/adresser/v1";
 
-export function createApp({ elasticsearch, logger, registry }: AppDependencies): Hono {
-  const app = new Hono().basePath(BASE_PATH);
-  const { printMetrics, registerMetrics } = prometheus({
-    collectDefaultMetrics: true,
-    registry,
-  });
+export function createApp({
+	elasticsearch,
+	logger,
+	registry,
+}: AppDependencies): Hono {
+	const app = new Hono().basePath(BASE_PATH);
+	const { printMetrics, registerMetrics } = prometheus({
+		collectDefaultMetrics: true,
+		registry,
+	});
 
-  app.use("*", registerMetrics);
-  app.use(
-    createStructuredHonoLogger(
-      logger,
-      ["isAlive", "isReady", "metrics"].map((name) => `${BASE_PATH}/internal/${name}`),
-    ),
-  );
-  app.use(
-    "*",
-    cors({
-      origin: "*",
-      allowMethods: ["GET", "OPTIONS"],
-    }),
-  );
+	app.use("*", registerMetrics);
+	app.use(
+		createStructuredHonoLogger(
+			logger,
+			["isAlive", "isReady", "metrics"].map(
+				(name) => `${BASE_PATH}/internal/${name}`,
+			),
+		),
+	);
+	app.use(
+		"*",
+		cors({
+			origin: "*",
+			allowMethods: ["GET", "OPTIONS"],
+		}),
+	);
 
-  const searchBackend = createSearchBackend(elasticsearch);
-  registerSearchRoute(app, searchBackend, logger, registry);
-  registerPointSearchRoute(app, searchBackend, logger, registry);
+	const searchBackend = createSearchBackend(elasticsearch);
+	registerSearchRoute(app, searchBackend, logger, registry);
+	registerPointSearchRoute(app, searchBackend, logger, registry);
 
-  app.get("/openapi.json", (c) => c.json(openapiSpec));
-  app.get("/docs.json", (c) => c.json(openapiSpec));
+	app.get("/openapi.json", (c) => c.json(openapiSpec));
+	app.get("/docs.json", (c) => c.json(openapiSpec));
 
-  const swagger = swaggerUI({
-    url: `${BASE_PATH}/openapi.json`,
-    title: "Adresser API - Swagger UI",
-  });
-  app.get("", swagger);
-  app.get("/", swagger);
-  app.get("/index.html", swagger);
+	const swagger = swaggerUI({
+		url: `${BASE_PATH}/openapi.json`,
+		title: "Adresser API - Swagger UI",
+	});
+	app.get("", swagger);
+	app.get("/", swagger);
+	app.get("/index.html", swagger);
 
-  app.get("/internal/isAlive", (c) => c.json({ status: "UP" }));
-  app.get("/internal/isReady", async (c) => {
-    if (!(await elasticsearch.isReady())) return c.json({ status: "DOWN" }, 503);
+	app.get("/internal/isAlive", (c) => c.json({ status: "UP" }));
+	app.get("/internal/isReady", async (c) => {
+		if (!(await elasticsearch.isReady()))
+			return c.json({ status: "DOWN" }, 503);
 
-    return c.json({ status: "UP" });
-  });
-  app.get("/internal/metrics", printMetrics);
+		return c.json({ status: "UP" });
+	});
+	app.get("/internal/metrics", printMetrics);
 
-  app.onError((error) => {
-    if (error instanceof HttpError) {
-      return jsonResponse(error.payload, error.status, true);
-    }
-    return jsonResponse({ message: "Internal Server Error" }, 500, true);
-  });
+	app.onError((error) => {
+		if (error instanceof HttpError) {
+			return jsonResponse(error.payload, error.status, true);
+		}
+		return jsonResponse({ message: "Internal Server Error" }, 500, true);
+	});
 
-  return app;
+	return app;
 }

@@ -13,48 +13,48 @@ export type ElasticsearchSearchBody = estypes.SearchRequest;
 export type ElasticsearchQuery = NonNullable<ElasticsearchSearchBody["query"]>;
 
 export type ElasticsearchHit = {
-  _source: ElasticAddressDocument;
-  sort?: number[];
+	_source: ElasticAddressDocument;
+	sort?: number[];
 };
 
 export type ElasticsearchResult = {
-  total: number;
-  hits: ElasticsearchHit[];
+	total: number;
+	hits: ElasticsearchHit[];
 };
 
 export class ElasticsearchClient {
-  private readonly client: Client;
+	private readonly client: Client;
 
-  constructor(
-    private readonly config: AppConfig["elasticsearch"],
-    private readonly logger: Logger,
-  ) {
-    this.client = new Client({
-      node: config.url,
-      Connection: HttpConnection,
-      ...(config.apiKey ? { auth: { apiKey: config.apiKey } } : {}),
-    });
-  }
+	constructor(
+		private readonly config: AppConfig["elasticsearch"],
+		private readonly logger: Logger,
+	) {
+		this.client = new Client({
+			node: config.url,
+			Connection: HttpConnection,
+			...(config.apiKey ? { auth: { apiKey: config.apiKey } } : {}),
+		});
+	}
 
-  async search(body: ElasticsearchSearchBody): Promise<ElasticsearchResult> {
-    const response = await this.client.search<ElasticAddressDocument>({
-      index: this.config.alias,
-      ...body,
-    });
-    const total =
-      typeof response.hits.total === "number"
-        ? response.hits.total
-        : (response.hits.total?.value ?? 0);
-    return { total, hits: response.hits.hits as ElasticsearchHit[] };
-  }
+	async search(body: ElasticsearchSearchBody): Promise<ElasticsearchResult> {
+		const response = await this.client.search<ElasticAddressDocument>({
+			index: this.config.alias,
+			...body,
+		});
+		const total =
+			typeof response.hits.total === "number"
+				? response.hits.total
+				: (response.hits.total?.value ?? 0);
+		return { total, hits: response.hits.hits as ElasticsearchHit[] };
+	}
 
-  async isReady(): Promise<boolean> {
-    try {
-      await this.client.cluster.health({ local: true });
-      return true;
-    } catch (err) {
-      this.logger.warn({ err }, "Elasticsearch readiness check failed");
-      return false;
-    }
-  }
+	async isReady(): Promise<boolean> {
+		try {
+			await this.client.cluster.health({ local: true });
+			return true;
+		} catch (err) {
+			this.logger.warn({ err }, "Elasticsearch readiness check failed");
+			return false;
+		}
+	}
 }

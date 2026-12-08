@@ -12,42 +12,46 @@ export { createLogger, type Logger };
  * loggnivået, se onError under.
  */
 function logLevelForStatus(status: number): "info" | "warn" | "error" {
-  if (status >= 500) return "error";
-  if (status === 404) return "info";
-  if (status >= 400) return "warn";
-  return "info";
+	if (status >= 500) return "error";
+	if (status === 404) return "info";
+	if (status >= 400) return "warn";
+	return "info";
 }
 
-export function createStructuredHonoLogger(logger: Logger, skippedPaths: string[]) {
-  return structuredLogger({
-    createLogger: () => logger,
-    onResponse: (logger, c, elapsedMs) => {
-      if (skippedPaths.includes(c.req.path)) return;
+export function createStructuredHonoLogger(
+	logger: Logger,
+	skippedPaths: string[],
+) {
+	return structuredLogger({
+		createLogger: () => logger,
+		onResponse: (logger, c, elapsedMs) => {
+			if (skippedPaths.includes(c.req.path)) return;
 
-      const durationMs = Math.round(elapsedMs * 100) / 100;
-      const status = c.res.status;
-      logger[logLevelForStatus(status)]({
-        status,
-        method: c.req.method,
-        path: c.req.path,
-        query: c.req.queries(),
-        message: `${c.req.method} ${c.req.path} ${c.res.status} ${durationMs}ms`,
-        duration_ms: durationMs,
-      });
-    },
-    onError: (logger, err, c, elapsedMs) => {
-      const durationMs = Math.round(elapsedMs * 100) / 100;
-      const status = c.res.status;
-      const level = err instanceof HttpError ? err.logLevel : logLevelForStatus(status);
-      logger[level]({
-        status,
-        method: c.req.method,
-        path: c.req.path,
-        query: c.req.queries(),
-        message: `${c.req.method} ${c.req.path} ${c.res.status} ${durationMs}ms`,
-        duration_ms: durationMs,
-        err: { message: err.message, stack: err.stack },
-      });
-    },
-  });
+			const durationMs = Math.round(elapsedMs * 100) / 100;
+			const status = c.res.status;
+			logger[logLevelForStatus(status)]({
+				status,
+				method: c.req.method,
+				path: c.req.path,
+				query: c.req.queries(),
+				message: `${c.req.method} ${c.req.path} ${c.res.status} ${durationMs}ms`,
+				duration_ms: durationMs,
+			});
+		},
+		onError: (logger, err, c, elapsedMs) => {
+			const durationMs = Math.round(elapsedMs * 100) / 100;
+			const status = c.res.status;
+			const level =
+				err instanceof HttpError ? err.logLevel : logLevelForStatus(status);
+			logger[level]({
+				status,
+				method: c.req.method,
+				path: c.req.path,
+				query: c.req.queries(),
+				message: `${c.req.method} ${c.req.path} ${c.res.status} ${durationMs}ms`,
+				duration_ms: durationMs,
+				err: { message: err.message, stack: err.stack },
+			});
+		},
+	});
 }
