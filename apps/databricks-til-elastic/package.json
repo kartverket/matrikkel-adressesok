@@ -20,7 +20,7 @@
     "@matrikkel/shared-logging": "workspace:*",
     "@matrikkel/shared-schema": "workspace:*",
     "@databricks/sql": "^3.1.0",
-    "@elastic/elasticsearch": "^9.1",
+    "@elastic/elasticsearch": "^9.6",
     "@elastic/transport": "^9.6",
     "pino": "^10.3.1",
     "zod": "^4.6.5"
