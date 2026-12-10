@@ -7,7 +7,7 @@
       "devDependencies": {
         "@biomejs/biome": "2.6.10",
         "@types/bun": "latest",
-        "lefthook": "^2.3.1",
+        "lefthook": "^2.3.2",
         "typescript": "^7.0.2",
       },
     },
@@ -15,7 +15,7 @@
       "name": "adressesok",
       "version": "1.2.0",
       "dependencies": {
-        "@elastic/elasticsearch": "^9.1",
+        "@elastic/elasticsearch": "^9.6",
         "@elastic/transport": "^9.6",
         "@hono/prometheus": "^1.0.3",
         "@hono/structured-logger": "^1.0.0",
@@ -34,8 +34,8 @@
     "apps/databricks-til-elastic": {
       "name": "databricks-til-elastic",
       "dependencies": {
-        "@databricks/sql": "^3.1.0",
-        "@elastic/elasticsearch": "^9.1",
+        "@databricks/sql": "^3.2.0",
+        "@elastic/elasticsearch": "^9.6",
         "@elastic/transport": "^9.6",
         "@matrikkel/shared-logging": "workspace:*",
         "@matrikkel/shared-schema": "workspace:*",
@@ -124,27 +124,27 @@
 
     "@dabh/diagnostics": ["@dabh/diagnostics@2.0.9", "", { "dependencies": { "@so-ric/colorspace": "^1.1.6", "enabled": "2.0.x", "kuler": "^2.0.0" } }, "sha512-R6siwR65Hm+3yfgP7o8DKhNvputQAwfoz9zTc3kyDudnomj2/BcLmD+uGQQPICjuFUp8ounPBU+jmKsocwVVAg=="],
 
-    "@databricks/databricks-sql-kernel-darwin-arm64": ["@databricks/databricks-sql-kernel-darwin-arm64@1.5.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-NV4RceFfoQoxbUPnFffaHJxOkbgE9kLnJdDHBNls/FKhwT1W7FIKA0Lg+WKYqhTJG0UZqTTNQa99DbCQBtwKFg=="],
+    "@databricks/databricks-sql-kernel-darwin-arm64": ["@databricks/databricks-sql-kernel-darwin-arm64@1.7.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-A4rmcYiXIezmae8Nk6Q4CImH/vLiznzqZ0bCIMCtmXGTX48/DAzppo4v46DXD/ue0b+Zu5e9EsPOY5NlfCwvqg=="],
 
-    "@databricks/databricks-sql-kernel-darwin-x64": ["@databricks/databricks-sql-kernel-darwin-x64@1.5.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-tZ43N8xbd0tGQk/2IXjIeij1R50yUuM0Uo13zMQS27IFof4O1rGGvELQUaPMSc8S4StvOA+SdQUIPjjpyf2NIQ=="],
+    "@databricks/databricks-sql-kernel-darwin-x64": ["@databricks/databricks-sql-kernel-darwin-x64@1.7.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-SIk2adePOIbca9cVQlUkzZygUT5oUL0ZrmOwxNekThq/MB1kfJ/Wnc6fdkkGFx3q5fbrlQXXwZvjSoOiKQDfGw=="],
 
-    "@databricks/databricks-sql-kernel-linux-arm64-gnu": ["@databricks/databricks-sql-kernel-linux-arm64-gnu@1.5.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-km3YnzStkG1WdEseI01vQuc0LRFRYrkBOgztPbRb4OLdL78vsUesAez44h+V52GoWySl0If/oCivW/1qghWczQ=="],
+    "@databricks/databricks-sql-kernel-linux-arm64-gnu": ["@databricks/databricks-sql-kernel-linux-arm64-gnu@1.7.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-Y5DEnzwuZ0ocFfrzz2Ozm6/QEz6MwxlKg4owg5uEtyrkIsoRbGEUW6Z1xC2kX6XcG08ZEmK0YGNXCsfYRqL50w=="],
 
-    "@databricks/databricks-sql-kernel-linux-arm64-musl": ["@databricks/databricks-sql-kernel-linux-arm64-musl@1.5.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-OeUojg+/5tOqaBu9CEH1USTEtvMxOzbcTGRj0RYc52FJFj8hLUhIJW4M+7fcznribtcXUSdmWRPYikVZwpIq4g=="],
+    "@databricks/databricks-sql-kernel-linux-arm64-musl": ["@databricks/databricks-sql-kernel-linux-arm64-musl@1.7.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-KaDZ1K1KBH5WObaz/XDtmOoDnuv1r74zokWXBj7M/F8bI8dBKy6spJGILHWsMgZTDJvYu3181Jfa7QnSEv203A=="],
 
-    "@databricks/databricks-sql-kernel-linux-x64-gnu": ["@databricks/databricks-sql-kernel-linux-x64-gnu@1.5.0", "", { "os": "linux", "cpu": "x64" }, "sha512-EOt3dWwdE2NaKlXYQtWDRtxYV3yJO8lfyGHVsmzC+nkB1hz7dZCyFkvU9lU1XQb1H23DmXg2Rsm5ybuxrQH7vA=="],
+    "@databricks/databricks-sql-kernel-linux-x64-gnu": ["@databricks/databricks-sql-kernel-linux-x64-gnu@1.7.0", "", { "os": "linux", "cpu": "x64" }, "sha512-M90R4KorgYpMS0GmU95YVBDgmwxhrf8VZzCbqNT1ZqzzeJJBs03VJEBTbphiU/tVw62mh7UdOTHa1WcEpQWv+w=="],
 
-    "@databricks/databricks-sql-kernel-linux-x64-musl": ["@databricks/databricks-sql-kernel-linux-x64-musl@1.5.0", "", { "os": "linux", "cpu": "x64" }, "sha512-ilxEiHKYPfWfVRY/w26SFax6z7xQI0FzJ3tTDOvUd81vsNtLXj62VlNfk2C3E6JZF1Hf6y3GAdfouQS7HGmOGA=="],
+    "@databricks/databricks-sql-kernel-linux-x64-musl": ["@databricks/databricks-sql-kernel-linux-x64-musl@1.7.0", "", { "os": "linux", "cpu": "x64" }, "sha512-SUtID6an1JyqImY8uCC2gPW1NRxZMbdLcsLhF5rokZIhp8Ir4VuzqOxOuj/E7GxiLIBxD9y8GtClQ7o+2JBeqQ=="],
 
-    "@databricks/databricks-sql-kernel-win32-arm64-msvc": ["@databricks/databricks-sql-kernel-win32-arm64-msvc@1.5.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-lMk4+0mG9iewKahx6hQXGmCXO3zJaHypuPOVSrstz6Aaxf1eT6vCKbbs4fIWHO/5KYdaLnJb9X9eygXYxQf+6w=="],
+    "@databricks/databricks-sql-kernel-win32-arm64-msvc": ["@databricks/databricks-sql-kernel-win32-arm64-msvc@1.7.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-XfcOykLV2pWV+k3VxEmQ2kBAdpOxgc1TJFXfL67OwK0Z46r0osLr5vLj2+VfAlTrPoCwplMQftRrnDIhLhdjkg=="],
 
-    "@databricks/databricks-sql-kernel-win32-x64-msvc": ["@databricks/databricks-sql-kernel-win32-x64-msvc@1.5.0", "", { "os": "win32", "cpu": "x64" }, "sha512-9ufdpq0v2W7nbIl7gH/j1eNoDMQyWoZH4UxomMgnv507c5aeAhEmJQRZ0qlu9GppxJYSCwwCSRlng1Ljtca0Fw=="],
+    "@databricks/databricks-sql-kernel-win32-x64-msvc": ["@databricks/databricks-sql-kernel-win32-x64-msvc@1.7.0", "", { "os": "win32", "cpu": "x64" }, "sha512-XvB3suPnVxZhH7MVrj75qFqi8KvR88jcG2wKNFob1U8lmuvf6OBU9r6ICiRNN5vOExcQXX8ILnvqkPkOt8fw1w=="],
 
-    "@databricks/sql": ["@databricks/sql@3.1.0", "", { "dependencies": { "apache-arrow": "^13.0.0", "commander": "^9.3.0", "flatbuffers": "23.5.26", "node-fetch": "^2.6.12", "node-int64": "^0.4.0", "open": "^8.4.2", "openid-client": "^5.4.2", "proxy-agent": "^6.3.1", "thrift": "^0.25.0", "uuid": "^11.1.1", "winston": "^3.8.2" }, "optionalDependencies": { "@databricks/databricks-sql-kernel-darwin-arm64": "1.5.0", "@databricks/databricks-sql-kernel-darwin-x64": "1.5.0", "@databricks/databricks-sql-kernel-linux-arm64-gnu": "1.5.0", "@databricks/databricks-sql-kernel-linux-arm64-musl": "1.5.0", "@databricks/databricks-sql-kernel-linux-x64-gnu": "1.5.0", "@databricks/databricks-sql-kernel-linux-x64-musl": "1.5.0", "@databricks/databricks-sql-kernel-win32-arm64-msvc": "1.5.0", "@databricks/databricks-sql-kernel-win32-x64-msvc": "1.5.0", "lz4-napi": "^2.9.0" } }, "sha512-Kz3lpeSRT1DdK8NPdxLWbb4fTWZz10NL41oIYRpVJOkQr8EA8lLUfvHr6nRVCa4Hq2/h2+x5r2qq7BVuNmVBgg=="],
+    "@databricks/sql": ["@databricks/sql@3.2.0", "", { "dependencies": { "apache-arrow": "^13.0.0", "commander": "^9.3.0", "flatbuffers": "23.5.26", "node-fetch": "^2.6.12", "node-int64": "^0.4.0", "open": "^8.4.2", "openid-client": "^5.4.2", "proxy-agent": "^6.3.1", "thrift": "^0.25.0", "uuid": "^11.1.1", "winston": "^3.8.2" }, "optionalDependencies": { "@databricks/databricks-sql-kernel-darwin-arm64": "1.7.0", "@databricks/databricks-sql-kernel-darwin-x64": "1.7.0", "@databricks/databricks-sql-kernel-linux-arm64-gnu": "1.7.0", "@databricks/databricks-sql-kernel-linux-arm64-musl": "1.7.0", "@databricks/databricks-sql-kernel-linux-x64-gnu": "1.7.0", "@databricks/databricks-sql-kernel-linux-x64-musl": "1.7.0", "@databricks/databricks-sql-kernel-win32-arm64-msvc": "1.7.0", "@databricks/databricks-sql-kernel-win32-x64-msvc": "1.7.0", "lz4-napi": "^2.9.0" } }, "sha512-kvTmID7MMcBb+BkivTN5eDIhkKa2xmopdpYze0H2c0HCua0ZMMCmzeqaLS3WUv3dWotvhA2Yhz5RpT9+o3aNAQ=="],
 
-    "@elastic/elasticsearch": ["@elastic/elasticsearch@9.5.1", "", { "dependencies": { "@elastic/transport": "^9.4.0", "tslib": "^2.4.0" }, "peerDependencies": { "apache-arrow": "18.x - 21.x" }, "optionalPeers": ["apache-arrow"] }, "sha512-2ZZqCmgGPjSYn+OphFRYm9g46KVINA0i8fRmlPHJC60RvJeFB6NSHO0nKKOOYhm3WRXyGkLu1xkdXe724fnmnA=="],
+    "@elastic/elasticsearch": ["@elastic/elasticsearch@9.6.0", "", { "dependencies": { "@elastic/transport": "^9.6.0", "tslib": "^2.4.0" }, "peerDependencies": { "apache-arrow": "18.x - 21.x" }, "optionalPeers": ["apache-arrow"] }, "sha512-QTA3wllXPKHd57jPw8q9W2uUN8VSWlvdoQeGFmU5eMpdGlRwk908PDizbmE0HIcLO9B6D5uXaOjpwWorJj/8UA=="],
 
-    "@elastic/transport": ["@elastic/transport@9.6.1", "", { "dependencies": { "@opentelemetry/api": "1.x", "@opentelemetry/core": "2.x", "debug": "^4.4.1", "hpagent": "^1.2.0", "ms": "^2.1.3", "secure-json-parse": "^4.0.0", "tslib": "^2.8.1", "undici": "^7.19.1" } }, "sha512-G4We6UU2fNJha2O3fr5dgUYOFuZCgkqgAQ7glWNv2XHBpOtzcGZ9cckF4eSKcyRJkM2oYklMhKd1Px4be/kdCA=="],
+    "@elastic/transport": ["@elastic/transport@9.6.2", "", { "dependencies": { "@opentelemetry/api": "1.x", "debug": "^4.4.1", "hpagent": "^1.2.0", "ms": "^2.1.3", "secure-json-parse": "^4.0.0", "tslib": "^2.8.1", "undici": "^7.19.1" } }, "sha512-Te9EHIGMz1/nHmDhmoa8zcO0SERT06L4YNB7K6Erjjdv347qTQbC3XG1m7iYFO5Bk8mTBKqc2A+k7hMkkSptMA=="],
 
     "@hono/prometheus": ["@hono/prometheus@1.0.3", "", { "peerDependencies": { "hono": ">=3.0.0", "prom-client": "^15.0.0" } }, "sha512-oOBMk2yJL62l6unLkFrAct5IJejSac0yYjomxZuPqDTGKWPcmPD94zQGkLQNdzPRCOW9jEUN3QfxL0Rh5kiNOA=="],
 
@@ -159,10 +159,6 @@
     "@matrikkel/shared-schema": ["@matrikkel/shared-schema@workspace:packages/shared-schema"],
 
     "@opentelemetry/api": ["@opentelemetry/api@1.9.1", "", {}, "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q=="],
-
-    "@opentelemetry/core": ["@opentelemetry/core@2.11.0", "", { "dependencies": { "@opentelemetry/semantic-conventions": "^1.29.0" }, "peerDependencies": { "@opentelemetry/api": ">=1.0.0 <1.10.0" } }, "sha512-7YP44XH0tV6+Mb54x2YGf84i7yi+31MBZlE8JwvozkxyTvXbSp10X7cI7YE49ChJ3shMJoBmCJF3+1QFBJctGA=="],
-
-    "@opentelemetry/semantic-conventions": ["@opentelemetry/semantic-conventions@1.43.0", "", {}, "sha512-eSYWTm620tTk45EKSedaUL8MFYI8hW164hIXsgIHyxu3VobUB3fFCu5t0hQby6OoWRPsG1KkKUG2M5UadiLiVg=="],
 
     "@pinojs/redact": ["@pinojs/redact@0.4.0", "", {}, "sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg=="],
 
@@ -324,29 +320,29 @@
 
     "kuler": ["kuler@2.0.0", "", {}, "sha512-Xq9nH7KlWZmXAtodXDDRE7vs6DU1gTU8zYDHDiWLSip45Egwq3plLHzPn27NgvzL2r1LMPC1vdqh98sQxtqj4A=="],
 
-    "lefthook": ["lefthook@2.3.1", "", { "optionalDependencies": { "lefthook-android-arm64": "2.3.1", "lefthook-darwin-arm64": "2.3.1", "lefthook-darwin-x64": "2.3.1", "lefthook-freebsd-arm64": "2.3.1", "lefthook-freebsd-x64": "2.3.1", "lefthook-linux-arm64": "2.3.1", "lefthook-linux-x64": "2.3.1", "lefthook-openbsd-arm64": "2.3.1", "lefthook-openbsd-x64": "2.3.1", "lefthook-windows-arm64": "2.3.1", "lefthook-windows-x64": "2.3.1" }, "bin": { "lefthook": "bin/index.js" } }, "sha512-+qC18Z0Gc/58uuECJSKboCuXV8cumW/9Q5OtlpKnj0+A6e5WvIw0RebfYEKahfEX0VluvfCNU/Gb5E6/8tzFgA=="],
+    "lefthook": ["lefthook@2.3.2", "", { "optionalDependencies": { "lefthook-android-arm64": "2.3.2", "lefthook-darwin-arm64": "2.3.2", "lefthook-darwin-x64": "2.3.2", "lefthook-freebsd-arm64": "2.3.2", "lefthook-freebsd-x64": "2.3.2", "lefthook-linux-arm64": "2.3.2", "lefthook-linux-x64": "2.3.2", "lefthook-openbsd-arm64": "2.3.2", "lefthook-openbsd-x64": "2.3.2", "lefthook-windows-arm64": "2.3.2", "lefthook-windows-x64": "2.3.2" }, "bin": { "lefthook": "bin/index.js" } }, "sha512-AuzHEvry4yfRfEndx8TnDaBjfpj9yB1ebmEuM3OPWs/oxrxbUfchcxHsIJyLedvXqnnPQecTW9JMxKOhnjLq1g=="],
 
-    "lefthook-android-arm64": ["lefthook-android-arm64@2.3.1", "", { "os": "android", "cpu": "arm64" }, "sha512-HOI7NXb9wgjiqd09oleSCeythyJF5zi4809H7AblRoWJfhgOSQQbqsEE99NM5Mpvk4Ec1DhYub7zhrRy7CH0AQ=="],
+    "lefthook-android-arm64": ["lefthook-android-arm64@2.3.2", "", { "os": "android", "cpu": "arm64" }, "sha512-+T3xbchWGBjbyhRbXrrAXDidp7tW1ibp1EU6JXK/vTs02sr+ER747rdPrUxdFP4r+NL+rz4xjRvP4aEOBBjfLg=="],
 
-    "lefthook-darwin-arm64": ["lefthook-darwin-arm64@2.3.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-AN9JsOl40I/00ZKUDZMQhi7YzGzEu4gTeAWl6nAeYgg6dJgTu6G4umDdOgLp6KgZhEKG54Nk96fPvTTpMqH91g=="],
+    "lefthook-darwin-arm64": ["lefthook-darwin-arm64@2.3.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-vyHGkRY3OlLqa1YhvX6nk9VFD/H2cdJhcfJTh+PME2I0IKkq8s9TMBkrPM4qjArjA9LOtilz9Onr2ys6vbzMcg=="],
 
-    "lefthook-darwin-x64": ["lefthook-darwin-x64@2.3.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-VYQwBYqN/f1j5+cqc5tFnkh0hoCVkSA131NZEZFl8mCMiO+Xb/sSmWBR3+OeR+Dd+bxP03+c3FrVwi369AeX8A=="],
+    "lefthook-darwin-x64": ["lefthook-darwin-x64@2.3.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-UDP6bI7uHsrqfL1ysLjjyZCB0oGUKce1P+mHoB0cZm7+z8jsUZFElEXAfXhE4yuZaTYnNY6Or1sML+pcGziiCQ=="],
 
-    "lefthook-freebsd-arm64": ["lefthook-freebsd-arm64@2.3.1", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-N1JD0Ci/m6ic4UBB+9X19ODMhzYw9+ZIJpXzRJUn7oe8DBmJ7nXW+/U2JiCO31g8Q19RobeMOZRijKEl2wuHjg=="],
+    "lefthook-freebsd-arm64": ["lefthook-freebsd-arm64@2.3.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-kEAA/cgY4ZMR/6dmb1cyk1tIhL8fKhUhV4k8fqtxyJ/4LAAk91f3wi4bJAl4UnDgvREPQl+H1aiUy2wudgXaJA=="],
 
-    "lefthook-freebsd-x64": ["lefthook-freebsd-x64@2.3.1", "", { "os": "freebsd", "cpu": "x64" }, "sha512-Z1Klq+DXy4NtXLWncdcy99t+vS7qgzASQCC9p5JTYYFygnqwdJq0L0I2ACjxc+UL8dtQtvAU3AlCnS6n2oieag=="],
+    "lefthook-freebsd-x64": ["lefthook-freebsd-x64@2.3.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-T7YcRhFR9W99fBzmqpy+8LxVjpvFEm4kDRvKhp5paKHNFO+W1V7gi6mvgFMKTFjeczNrV2/RtN/tv//BsPnUzw=="],
 
-    "lefthook-linux-arm64": ["lefthook-linux-arm64@2.3.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-3vB7rmqQFBZ99TVDdgl3Gt70hPtun6m4o4HTg/6Hdr4qNL9Uttd1jKT0shv+Rl5G9OmAq2sDDGU/+mMC/moWyQ=="],
+    "lefthook-linux-arm64": ["lefthook-linux-arm64@2.3.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-JCxi2FsuQJqA5RJdBiVpq54wxahER/UYFedgYM3SmNwsZnQ2W1XHGkfUoTtyO3y95mwIgYECaBp6IXJgWe88HA=="],
 
-    "lefthook-linux-x64": ["lefthook-linux-x64@2.3.1", "", { "os": "linux", "cpu": "x64" }, "sha512-sxhGDfSDvEDuBm2D/6MOjLwkOQfaAgVwUBhVTH+gG/B/ILTWVZoMJ6Js6cH6f8YAxvSEvs/h6fOAYloLC95hyA=="],
+    "lefthook-linux-x64": ["lefthook-linux-x64@2.3.2", "", { "os": "linux", "cpu": "x64" }, "sha512-fbXJUTi3RyB2uIcfg4GDssW0f7EmXUMNF6yme5wkhSdAnZdxCUzgfWtV+IHCcILCxpbXa43PH98U78IMttcE+g=="],
 
-    "lefthook-openbsd-arm64": ["lefthook-openbsd-arm64@2.3.1", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-ODfScQTsjI5KlmKrxkHclhZ0cUcfAifY8N7b/dPdqoaAfObFaJmyOQBdFryLoY4L8WjZ8IQO2hd94bNYTs1uUA=="],
+    "lefthook-openbsd-arm64": ["lefthook-openbsd-arm64@2.3.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-Y7KQrlYpctKNA0/x/qGw7qZues/EcAB6e3Mpw8jrkB9MYvVoI4i5jBdpZV9QslI272RMswy3Thxs2F1/D2PO0g=="],
 
-    "lefthook-openbsd-x64": ["lefthook-openbsd-x64@2.3.1", "", { "os": "openbsd", "cpu": "x64" }, "sha512-8it2a9LWreBHVzubmAF6+czUbJaEPblXGMqwBKEcC7MtIMah9huxXfAsKb1SQ7X4Nl9cSzFRWm2jxrpZEqRCeQ=="],
+    "lefthook-openbsd-x64": ["lefthook-openbsd-x64@2.3.2", "", { "os": "openbsd", "cpu": "x64" }, "sha512-uiUSLXg0ngm7qSdvvgco7s83ypDne1mu+H7fGhIkQWySsSdmAQASyIR+O0wXeMGDXln5BRx4ugN3xvZoQb66lQ=="],
 
-    "lefthook-windows-arm64": ["lefthook-windows-arm64@2.3.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-I9VZqBMVdfjvyrXPia/8vCqme1XyoOL5x1oCRomLzBUe8lPcMiiqfYeCGnikw/bD6nr2/4rF54iUUSgpjuH2fQ=="],
+    "lefthook-windows-arm64": ["lefthook-windows-arm64@2.3.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-+RuD6z3jEyl0iPbZV3ONGfsQTeRHbH4ppvG6CdrHfgjdqRWjmRr9dsS+QKFDsocPHHGOwEBmGuBIXBXUZjRnHQ=="],
 
-    "lefthook-windows-x64": ["lefthook-windows-x64@2.3.1", "", { "os": "win32", "cpu": "x64" }, "sha512-+35Jlu7kRgx7SaunqgtM73YptHEfWCWwb1aap0mhmByzkTdOqEDkT4RGYJfjZOgnPZ/ClItJdnqlIo0UwQaWqw=="],
+    "lefthook-windows-x64": ["lefthook-windows-x64@2.3.2", "", { "os": "win32", "cpu": "x64" }, "sha512-VTZbVUJpUJwjwd62qNkx0ogUkPOGxM7hoptBdfsfKKtgZcgrBe9+GBtfHAPZxe1HkQgiyGgoj7scfizjPRm46Q=="],
 
     "lodash": ["lodash@4.18.1", "", {}, "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="],
 
