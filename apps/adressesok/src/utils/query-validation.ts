@@ -9,6 +9,17 @@ export const integerQuery = z
   .transform(Number)
   .refine(Number.isSafeInteger, "Not a valid integer.");
 
+export function boundedIntegerQuery(
+  min: number,
+  max: number,
+  belowMinMessage: string,
+  aboveMaxMessage = "Verdien er for høy.",
+) {
+  return integerQuery
+    .refine((value) => value >= min, belowMinMessage)
+    .refine((value) => value <= max, aboveMaxMessage);
+}
+
 export const numberQuery = z
   .string()
   .min(1, "Not a valid number.")
@@ -22,14 +33,17 @@ export const booleanQuery = z.stringbool({
 export const standardParameters = {
   filtrer: z.string().optional(),
   utkoordsys: integerQuery.optional().default(DEFAULT_SRID),
-  treffPerSide: integerQuery
+  treffPerSide: boundedIntegerQuery(
+    0,
+    1000,
+    "Antallet treff per side kan ikke være negativt.",
+    "Antallet treff per side er satt for høyt.",
+  )
     .optional()
-    .default(10)
-    .refine((value) => value <= 1000, "Antallet treff per side er satt for høyt."),
-  side: integerQuery
+    .default(10),
+  side: boundedIntegerQuery(0, Number.MAX_SAFE_INTEGER, "Side kan ikke være negativ.")
     .optional()
-    .default(0)
-    .refine((value) => value >= 0, "Side kan ikke være negativ."),
+    .default(0),
   asciiKompatibel: booleanQuery.optional().default(true),
 };
 

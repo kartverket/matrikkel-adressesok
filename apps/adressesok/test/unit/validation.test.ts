@@ -73,6 +73,37 @@ describe("query validation", () => {
     });
   });
 
+  test("rejects a negative treffPerSide parameter", () => {
+    expect(validate(GeneralSearchSchema, "sok=x&treffPerSide=-1")).toEqual({
+      message: {
+        treffPerSide: ["Antallet treff per side kan ikke være negativt."],
+      },
+    });
+  });
+
+  test("rejects a too high treffPerSide parameter", () => {
+    expect(validate(GeneralSearchSchema, "sok=x&treffPerSide=1001")).toEqual({
+      message: {
+        treffPerSide: ["Antallet treff per side er satt for høyt."],
+      },
+    });
+  });
+
+  test("accepts treffPerSide at the boundaries", () => {
+    expect(validate(GeneralSearchSchema, "sok=x&treffPerSide=0")).toMatchObject({
+      treffPerSide: 0,
+    });
+    expect(validate(GeneralSearchSchema, "sok=x&treffPerSide=1000")).toMatchObject({
+      treffPerSide: 1000,
+    });
+  });
+
+  test("rejects a negative treffPerSide for point search", () => {
+    expect(validate(GeoPointSchema, "lat=60&lon=10&radius=100&treffPerSide=-1")).toMatchObject({
+      message: { treffPerSide: ["Antallet treff per side kan ikke være negativt."] },
+    });
+  });
+
   test("enforces the 10,000-result pagination limit", () => {
     expect(validate(GeneralSearchSchema, "sok=x&treffPerSide=1000&side=10")).toEqual({
       message: {
